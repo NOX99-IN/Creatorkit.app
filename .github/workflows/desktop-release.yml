@@ -1,0 +1,93 @@
+# Manual release workflow for CreatorKit Desktop (Windows & macOS) via Tauri v2.
+#
+# Before publishing any artifact on /download:
+#   1. Replace YOUR_PRODUCTION_DOMAIN in src-tauri/tauri.conf.json.
+#   2. Generate platform icons (.ico / .icns) with `npx tauri icon public/icons/icon-512.png`.
+#   3. Configure signing & notarization repository secrets below (see docs/DESKTOP_BUILD.md).
+#   4. Test the downloaded installer on real Windows/macOS hardware.
+#   5. Copy the generated SHA-256 checksum and file size into src/lib/releases.ts.
+name: Desktop Release (Tauri)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-tauri:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            args: "--target universal-apple-darwin"
+          - platform: windows-latest
+            args: ""
+
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - name: Install Tauri CLI
+        run: npm install --no-save @tauri-apps/cli@2
+
+      - name: Build Tauri bundle
+        env:
+          # Optional Tauri updater signing key (generate with `npx tauri signer generate`)
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          # macOS code signing & Apple notarization placeholders (required for Gatekeeper)
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          # Windows Authenticode signing placeholder (configure thumbprint or signtool in tauri.conf.json)
+          # WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
+          # WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+        run: npx tauri build ${{ matrix.args }}
+
+      - name: Generate SHA-256 checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="SHA256SUMS-${{ matrix.platform }}.txt"
+          : > "$OUT"
+          shopt -s nullglob
+          ARTIFACTS=(
+            src-tauri/target/**/bundle/msi/*.msi
+            src-tauri/target/**/bundle/nsis/*.exe
+            src-tauri/target/**/bundle/dmg/*.dmg
+          )
+          if [ ${#ARTIFACTS[@]} -eq 0 ]; then
+            echo "No installer artifacts found under src-tauri/target/**/bundle/" >&2
+            exit 1
+          fi
+          for file in "${ARTIFACTS[@]}"; do
+            echo "---"
+            node scripts/compute-checksum.mjs "$file"
+            node scripts/compute-checksum.mjs --format=sha256sum "$file" >> "$OUT"
+          done
+          echo "--- Checksum manifest ($OUT) ---"
+          cat "$OUT"
+
+      - name: Upload installer artifacts and checksums
+        uses: actions/upload-artifact@v4
+        with:
+          name: creatorkit-${{ matrix.platform }}
+          if-no-files-found: error
+          path: |
+            src-tauri/target/**/bundle/msi/*.msi
+            src-tauri/target/**/bundle/nsis/*.exe
+            src-tauri/target/**/bundle/dmg/*.dmg
+            SHA256SUMS-${{ matrix.platform }}.txt

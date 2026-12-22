@@ -1,0 +1,19 @@
+{
+  "name": "creatorkit-desktop",
+  "version": "1.0.0",
+  "description": "CreatorKit Desktop for Windows",
+  "author": "CreatorKit <biswaranjanpradhanbiswa86@gmail.com>",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "icon": "node scripts/generate-icons.mjs",
+    "build:win": "electron-builder --win nsis --x64",
+    "pack:win": "electron-builder --win --dir"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

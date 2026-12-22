@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none';"
+    />
+    <title>CreatorKit — Offline</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0c0d15;
+        --surface: #141624;
+        --surface-2: #1a1d2f;
+        --border: rgba(167, 139, 250, 0.22);
+        --text: #f3f4fa;
+        --muted: #a1a6c2;
+        --violet: #7c3aed;
+        --violet-hover: #6d28d9;
+        --violet-soft: rgba(124, 58, 237, 0.16);
+        --danger: #f87171;
+        --ok: #34d399;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background:
+          radial-gradient(640px 360px at 18% 8%, rgba(124, 58, 237, 0.22), transparent 65%),
+          radial-gradient(520px 320px at 88% 90%, rgba(79, 70, 229, 0.16), transparent 70%),
+          var(--bg);
+        color: var(--text);
+        font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 500px;
+        background: rgba(20, 22, 36, 0.94);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      .badge-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #7c3aed, #4f46e5);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
+      }
+
+      .brand-name {
+        font-size: 1.05rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .brand-meta {
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(248, 113, 113, 0.12);
+        border: 1px solid rgba(248, 113, 113, 0.32);
+        color: #fecaca;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 14px;
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--danger);
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: 1.5rem;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+      }
+
+      p {
+        margin: 0 0 20px;
+        color: var(--muted);
+        font-size: 0.94rem;
+        line-height: 1.55;
+      }
+
+      .error-box {
+        background: var(--surface-2);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 0.84rem;
+        color: var(--muted);
+        margin-bottom: 20px;
+        word-break: break-word;
+      }
+
+      .error-box strong {
+        color: var(--text);
+        display: block;
+        margin-bottom: 4px;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+
+      button {
+        appearance: none;
+        border: 0;
+        border-radius: 11px;
+        padding: 10px 16px;
+        font: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+      }
+
+      button:active {
+        transform: translateY(1px);
+      }
+
+      .btn-primary {
+        background: var(--violet);
+        color: #ffffff;
+        flex: 1 1 150px;
+      }
+
+      .btn-primary:hover {
+        background: var(--violet-hover);
+      }
+
+      .btn-secondary {
+        background: var(--violet-soft);
+        color: #ddd6fe;
+        border: 1px solid rgba(167, 139, 250, 0.35);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(124, 58, 237, 0.28);
+      }
+
+      .divider {
+        border: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        margin: 0 0 20px;
+      }
+
+      label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: #d7daf0;
+        margin-bottom: 8px;
+      }
+
+      .url-row {
+        display: flex;
+        gap: 8px;
+      }
+
+      input[type="url"] {
+        flex: 1;
+        min-width: 0;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(167, 139, 250, 0.28);
+        background: var(--bg);
+        color: var(--text);
+        font: inherit;
+        font-size: 0.88rem;
+      }
+
+      input[type="url"]:focus {
+        outline: 2px solid rgba(124, 58, 237, 0.6);
+        outline-offset: 1px;
+        border-color: var(--violet);
+      }
+
+      .feedback {
+        margin-top: 10px;
+        min-height: 1.25em;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      .feedback.error {
+        color: var(--danger);
+      }
+
+      .feedback.ok {
+        color: var(--ok);
+      }
+
+      .footer {
+        margin-top: 20px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      a {
+        color: #c4b5fd;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 440px) {
+        .card {
+          padding: 22px;
+        }
+        .url-row {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card" role="main">
+      <div class="brand">
+        <span class="badge-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M5 7L12 3L19 7V17L12 21L5 17V7Z" stroke="white" stroke-width="2" stroke-linejoin="round" />
+            <path d="M12 8V16M8.5 10L12 12L15.5 10" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <div>
+          <div class="brand-name">CreatorKit Desktop</div>
+          <div class="brand-meta" id="versionLabel">Windows · v1.0.0</div>
+        </div>
+      </div>
+
+      <div class="status-pill" id="statusPill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Unable to connect</span>
+      </div>
+
+      <h1>We couldn’t reach your CreatorKit server</h1>
+      <p>
+        Make sure your internet connection is active or that your local CreatorKit server is running,
+        then try again.
+      </p>
+
+      <div class="error-box">
+        <strong>Connection Target</strong>
+        <div id="targetUrl">http://127.0.0.1:3000</div>
+        <div id="errorDetail" style="margin-top: 6px; color: #fecaca;"></div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="retryBtn">Retry Connection</button>
+        <button type="button" class="btn-secondary" id="updateBtn">Check for Updates</button>
+      </div>
+
+      <hr class="divider" />
+
+      <form id="serverForm" novalidate>
+        <label for="serverUrlInput">Server URL (https:// or localhost / 127.0.0.1)</label>
+        <div class="url-row">
+          <input
+            id="serverUrlInput"
+            type="url"
+            name="serverUrl"
+            placeholder="https://your-creatorkit-domain.com"
+            autocomplete="off"
+            spellcheck="false"
+            required
+          />
+          <button type="submit" class="btn-secondary" id="saveUrlBtn">Save &amp; Connect</button>
+        </div>
+        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="footer">
+        <span>Need help? <a href="mailto:biswaranjanpradhanbiswa86@gmail.com">biswaranjanpradhanbiswa86@gmail.com</a></span>
+        <span id="platformLabel">win32</span>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        const api = window.creatorKitDesktop;
+        const versionLabel = document.getElementById("versionLabel");
+        const platformLabel = document.getElementById("platformLabel");
+        const targetUrl = document.getElementById("targetUrl");
+        const errorDetail = document.getElementById("errorDetail");
+        const serverInput = document.getElementById("serverUrlInput");
+        const retryBtn = document.getElementById("retryBtn");
+        const updateBtn = document.getElementById("updateBtn");
+        const serverForm = document.getElementById("serverForm");
+        const feedback = document.getElementById("feedback");
+
+        function setFeedback(text, kind) {
+          feedback.textContent = text || "";
+          feedback.className = "feedback" + (kind ? " " + kind : "");
+        }
+
+        async function loadInfo() {
+          if (!api) {
+            setFeedback("Desktop bridge unavailable.", "error");
+            return;
+          }
+          try {
+            const info = await api.getInfo();
+            if (info.version) {
+              versionLabel.textContent = "Windows · v" + info.version;
+            }
+            if (info.platform) {
+              platformLabel.textContent = info.platform;
+            }
+            if (info.serverUrl) {
+              targetUrl.textContent = info.serverUrl;
+              serverInput.value = info.serverUrl;
+            }
+            errorDetail.textContent = info.lastError || "";
+          } catch {
+            setFeedback("Could not read desktop configuration.", "error");
+          }
+        }
+
+        retryBtn.addEventListener("click", async () => {
+          if (!api) return;
+          setFeedback("Reconnecting…", "");
+          try {
+            await api.retry();
+          } catch {
+            setFeedback("Retry failed. Check your server URL.", "error");
+          }
+        });
+
+        updateBtn.addEventListener("click", async () => {
+          if (!api) return;
+          setFeedback("Checking server for updates…", "");
+          try {
+            const res = await api.checkUpdates();
+            if (!res.ok) {
+              setFeedback(res.error || "Update check failed.", "error");
+              return;
+            }
+            if (res.updateAvailable) {
+              setFeedback("Update available: v" + res.latestVersion + " (current v" + res.currentVersion + ").", "ok");
+            } else {
+              setFeedback("Up to date on v" + res.currentVersion + ".", "ok");
+            }
+          } catch {
+            setFeedback("Unable to check for updates right now.", "error");
+          }
+        });
+
+        serverForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (!api) return;
+          const nextUrl = serverInput.value.trim();
+          setFeedback("Validating URL…", "");
+          try {
+            const res = await api.setServerUrl(nextUrl);
+            if (!res.ok) {
+              setFeedback(res.error || "Invalid server URL.", "error");
+              return;
+            }
+            targetUrl.textContent = res.serverUrl;
+            setFeedback("Saved. Connecting…", "ok");
+            await api.retry();
+          } catch {
+            setFeedback("Failed to save server URL.", "error");
+          }
+        });
+
+        loadInfo();
+      })();
+    </script>
+  </body>
+</html>

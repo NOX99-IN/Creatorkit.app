@@ -1,0 +1,31 @@
+appId: app.creatorkit.desktop
+productName: CreatorKit
+copyright: Copyright © 2026 CreatorKit
+directories:
+  output: ../dist
+  buildResources: assets
+files:
+  - src/**/*
+  - assets/**/*
+  - package.json
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: assets/icon.ico
+  artifactName: CreatorKit-Setup.exe
+  legalTrademarks: CreatorKit
+  requestedExecutionLevel: asInvoker
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: CreatorKit
+  installerIcon: assets/icon.ico
+  uninstallerIcon: assets/icon.ico
+  installerHeaderIcon: assets/icon.ico
+  uninstallDisplayName: CreatorKit
+  deleteAppDataOnUninstall: false

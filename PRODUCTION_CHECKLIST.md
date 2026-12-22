@@ -1,0 +1,25 @@
+# CreatorKit 1.0 — Production Launch Checklist
+
+- [x] `npm run typecheck` passes (0 errors)
+- [x] `npm run lint` passes (0 errors; 4 expected `<img>` warnings for private media routes)
+- [x] `node scripts/unit-tests.ts` passes (22/22 unit tests)
+- [x] `npx next build --webpack` passes (37 routes)
+- [x] Root & desktop production dependency audits clean (`--omit=dev`: 0 vulnerabilities)
+- [x] SMTP STARTTLS plaintext socket leak fixed & TLS enforced (`src/lib/email.ts`)
+- [x] Razorpay Checkout SDK loader & modal wired (`src/components/Settings.tsx`)
+- [x] `cancel_at_cycle_end` preserves paid access until period end (`cancelling` status)
+- [x] Webhook resolves tier from authoritative `sub.plan_id` inside single DB transaction
+- [x] `pg.Pool` configured with SSL, pool cap, idle/connect/statement timeouts
+- [x] `getClientIp()` & strict `APP_URL` validation wired on auth/reset/contact/callback
+- [x] Real plan quota shown in Media Library (`Libraries.tsx`)
+- [x] Admin Dashboard error state & failed-payment badge fixed
+- [x] Electron desktop hardening (`clearAppSession` server logout, HTTPS external URLs, popup `preload: undefined`)
+- [ ] **Owner:** Rotate database password previously shared in chat
+- [ ] **Owner:** Restore `public/fonts/*.ttf` (or migrate to `next/font/google`) and `public/images/*.jpg`
+- [ ] **Owner:** Legal review of `/privacy`, `/terms`, `/refund`, `/contact` + replace personal Gmail with domain email + remove `TODO` banners
+- [ ] **Owner:** Initialize Git repo, push to private GitHub, connect Vercel, set all 14 missing env vars
+- [ ] **Owner:** Configure custom SMTP (Resend/Brevo) & verify live signup/reset emails
+- [ ] **Owner:** Configure Razorpay Test Mode plans/webhooks & pass full lifecycle test before Live Mode
+- [ ] **Owner:** Fix Supabase `?type=recovery` dedicated update-password UI if enabling Supabase Auth
+- [ ] **Owner:** Configure UptimeRobot on `/api/health` + optional Sentry error tracking
+- [ ] **Owner:** Sign `dist/CreatorKit-Setup.exe` (Authenticode cert) and publish to official HTTPS release URL

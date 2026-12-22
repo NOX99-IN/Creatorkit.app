@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.env
+.env.local
+.env.*.local
+!.env.example
+.checks/
+*.tsbuildinfo
+next-env.d.ts
+playwright-report/
+test-results/
+desktop/node_modules/
+dist/
+.vercel/
