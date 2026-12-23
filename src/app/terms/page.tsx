@@ -50,32 +50,9 @@ export default function TermsPage() {
             <li>Do not abuse demo workspace creation or interfere with service availability.</li>
           </ul>
 
-          <h2>4. Plans, limits, and subscriptions</h2>
-          <p>
-            CreatorKit offers three plans billed in INR via Razorpay when live
-            billing is enabled:
-          </p>
-          <ul>
-            <li>
-              <strong>Free (₹0 / month):</strong> 25 MB private media storage,
-              up to 25 content projects, and up to 3 script templates.
-            </li>
-            <li>
-              <strong>Starter (₹49 / month or ₹499 / year):</strong> 250 MB
-              private media storage, up to 200 content projects, up to 25 script
-              templates, and JSON/CSV workspace export.
-            </li>
-            <li>
-              <strong>Pro (₹299 / month or ₹2,999 / year):</strong> 1 GB private
-              media storage, unlimited content projects and script templates
-              under fair use (5,000 projects / 500 templates), JSON/CSV workspace
-              export, and priority email support.
-            </li>
-          </ul>
-          <p>
-            Limits are enforced on the server. We may update pricing with
-            reasonable advance notice.
-          </p>
+          <h2>4. Free access and workspace limits</h2>
+          <p>CreatorKit is currently free to use. Paid subscriptions are paused. Each workspace includes 1 GB of private media storage, up to 5,000 content projects and up to 500 script templates, with JSON and CSV export.</p>
+          <p>We may update pricing with reasonable advance notice.</p>
 
           <h2>5. Availability &amp; liability</h2>
           <p>

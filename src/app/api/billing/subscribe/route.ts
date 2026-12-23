@@ -3,7 +3,7 @@ import { db } from "@/db";
 import { profiles } from "@/db/schema";
 import { ApiError, fail, rateLimit, readJson, requireUser } from "@/lib/server";
 import { razorpayAuthHeader, razorpayConfigured } from "@/lib/razorpay";
-import { isPlanActive, type PlanId } from "@/lib/plans";
+import { BILLING_ENABLED, isPlanActive, type PlanId } from "@/lib/plans";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +25,9 @@ function resolveRazorpayPlanId(
 }
 
 export async function POST(req: Request) {
+  if (!BILLING_ENABLED) {
+    return Response.json({ error: "Subscriptions are currently paused. CreatorKit is free." }, { status: 410 });
+  }
   try {
     const body = await readJson(req);
     const userId = await requireUser();

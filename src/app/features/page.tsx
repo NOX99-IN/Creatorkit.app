@@ -91,7 +91,7 @@ const DETAILS = [
     title: "Settings, export & security",
     points: [
       "Choose between Midnight (dark) and Daylight (light) themes saved to your profile.",
-      "Export your workspace content, scripts, hashtags, and tracker entries as JSON or CSV (Starter & Pro).",
+      "Export your workspace content, scripts, hashtags, and tracker entries as JSON or CSV on the free plan.",
       "Password reset, session revocation, rate limiting, and row-level security built in.",
     ],
   },

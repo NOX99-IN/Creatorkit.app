@@ -16,6 +16,9 @@ export interface PlanDefinition {
 const MB = 1024 * 1024;
 const GB = 1024 * MB;
 
+// Paid plans are paused while CreatorKit is free.
+export const BILLING_ENABLED = false;
+
 /**
  * Single server-side source of truth for plan limits and pricing.
  * Client UI may display these values, but enforcement MUST happen on the server.
@@ -26,11 +29,11 @@ export const PLANS: Record<PlanId, PlanDefinition> = {
     name: "Free",
     priceMonthlyInr: 0,
     priceYearlyInr: 0,
-    storageBytes: 25 * MB,
-    storageLabel: "25 MB",
-    maxProjects: 25,
-    maxTemplates: 3,
-    canExport: false,
+    storageBytes: GB,
+    storageLabel: "1 GB",
+    maxProjects: 5000,
+    maxTemplates: 500,
+    canExport: true,
     prioritySupport: false,
   },
   starter: {
@@ -93,6 +96,7 @@ export function effectiveLimits(
   status?: string | null,
   renewsAt?: string | null,
 ): PlanDefinition {
+  if (!BILLING_ENABLED) return PLANS.free;
   return isPlanActive(plan, status, renewsAt) ? getPlan(plan) : PLANS.free;
 }
 

@@ -105,8 +105,8 @@ const FAQS = [
     a: "Opening /app lets you explore an isolated, editable demo workspace filled with sample content ideas, scripts, and hashtags. Performance metrics start empty. Demo workspaces are never shared with other visitors, and registered accounts always start clean.",
   },
   {
-    q: "Can I cancel my Starter or Pro plan anytime? Is there a refund?",
-    a: "Yes, you can upgrade, switch, or cancel anytime from Settings → Billing. Please review our Refund Policy page for full cancellation and refund terms before upgrading.",
+    q: "Does CreatorKit require a subscription?",
+    a: "CreatorKit is currently free. No paid subscription is required.",
   },
 ];
 
@@ -334,85 +334,12 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Pricing preview */}
         <section className="site-section site-section-alt" id="pricing">
           <div className="site-container">
-            <div className="site-section-header">
-              <span className="site-eyebrow">Simple pricing</span>
-              <h2>Start free. Upgrade as your content library grows.</h2>
-              <p>
-                Every core planning tool is included in Free. Starter and Pro add
-                more private media storage, higher project and template limits,
-                and JSON/CSV export.
-              </p>
-            </div>
-            <div className="site-pricing-grid">
-              <div className="site-card site-pricing-card">
-                <div className="site-pricing-head">
-                  <span className="site-badge site-badge-soon">Free</span>
-                </div>
-                <div className="site-price-amount">
-                  ₹0 <span>/ mo</span>
-                </div>
-                <p className="site-price-sub">₹0 / year · No card required</p>
-                <p>For solo creators getting organized.</p>
-                <ul className="site-price-list">
-                  <li><Check size={16} aria-hidden="true" /> 25 MB private media storage</li>
-                  <li><Check size={16} aria-hidden="true" /> Up to 25 content projects</li>
-                  <li><Check size={16} aria-hidden="true" /> Up to 3 script templates</li>
-                  <li><Check size={16} aria-hidden="true" /> Manual performance tracker</li>
-                  <li><Check size={16} aria-hidden="true" /> Installable web app (PWA)</li>
-                </ul>
-                <Link href="/signup" className="site-btn site-btn-secondary" style={{ width: "100%" }}>
-                  Start free
-                </Link>
-              </div>
-
-              <div className="site-card site-card-highlight site-pricing-card">
-                <div className="site-pricing-head">
-                  <span className="site-badge site-badge-violet">Starter</span>
-                  <span className="site-badge site-badge-live">Popular</span>
-                </div>
-                <div className="site-price-amount">
-                  ₹49 <span>/ mo</span>
-                </div>
-                <p className="site-price-sub">₹499 / year</p>
-                <p>For consistent creators growing a weekly schedule.</p>
-                <ul className="site-price-list">
-                  <li><Check size={16} aria-hidden="true" /> 250 MB private media storage</li>
-                  <li><Check size={16} aria-hidden="true" /> Up to 200 content projects</li>
-                  <li><Check size={16} aria-hidden="true" /> Up to 25 script templates</li>
-                  <li><Check size={16} aria-hidden="true" /> Workspace export (JSON / CSV)</li>
-                  <li><Check size={16} aria-hidden="true" /> Everything in Free</li>
-                </ul>
-                <Link href="/pricing" className="site-btn site-btn-primary" style={{ width: "100%" }}>
-                  View Starter details
-                  <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-              </div>
-
-              <div className="site-card site-pricing-card">
-                <div className="site-pricing-head">
-                  <span className="site-badge site-badge-violet">Pro</span>
-                </div>
-                <div className="site-price-amount">
-                  ₹299 <span>/ mo</span>
-                </div>
-                <p className="site-price-sub">₹2,999 / year</p>
-                <p>For high-output creators and small content teams.</p>
-                <ul className="site-price-list">
-                  <li><Check size={16} aria-hidden="true" /> 1 GB private media storage</li>
-                  <li><Check size={16} aria-hidden="true" /> Unlimited content projects (fair use)</li>
-                  <li><Check size={16} aria-hidden="true" /> Unlimited script templates (fair use)</li>
-                  <li><Check size={16} aria-hidden="true" /> Workspace export (JSON / CSV)</li>
-                  <li><Check size={16} aria-hidden="true" /> Priority email support</li>
-                </ul>
-                <Link href="/pricing" className="site-btn site-btn-secondary" style={{ width: "100%" }}>
-                  Compare all plans
-                  <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
+            <span className="site-eyebrow">Pricing</span>
+            <h2>CreatorKit is free to use.</h2>
+            <p className="site-hero-sub">Access the complete workspace, including media storage and exports, without a subscription.</p>
+            <Link href="/pricing" className="site-btn site-btn-secondary">View free plan</Link>
           </div>
         </section>
 

@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { PLATFORMS } from "@/lib/types";
 import {
+  BILLING_ENABLED,
   PLAN_IDS,
   PLANS,
   canUseExport,
@@ -312,9 +313,9 @@ export default function SettingsView() {
         description="Make CreatorKit feel like your own creative space."
       />
       <div className="settings-tabs">
-        {["Profile & workspace", "Appearance", "Billing", "Account security"].map(
-          (t, i) => {
-            const Icon = [UserRound, Palette, CreditCard, ShieldCheck][i];
+        {["Profile & workspace", "Appearance", ...(BILLING_ENABLED ? ["Billing"] : []), "Workspace data", "Account security"].map(
+          (t) => {
+            const Icon = t === "Profile & workspace" ? UserRound : t === "Appearance" ? Palette : t === "Billing" ? CreditCard : t === "Workspace data" ? Download : ShieldCheck;
             return (
               <button
                 key={t}
@@ -816,6 +817,19 @@ export default function SettingsView() {
             )}
           </section>
         </div>
+      ) : tab === "Workspace data" ? (
+        <section className="panel settings-section">
+          <h2>Export workspace data</h2>
+          <p className="muted">Download your content, scripts, hashtags and analytics.</p>
+          <div className="inline-actions">
+            {(["json", "csv"] as const).map((format) => (
+              <button key={format} type="button" className="btn secondary" disabled={exporting !== null || data.profile.isDemo} onClick={() => void exportWorkspace(format)}>
+                {exporting === format ? <LoaderCircle className="spin" size={14} /> : <Download size={14} />} Export {format.toUpperCase()}
+              </button>
+            ))}
+          </div>
+          {error && <div className="form-error" role="alert">{error}</div>}
+        </section>
       ) : tab !== "Account security" ? (
         <form className="panel settings-form" onSubmit={persist}>
           {tab === "Profile & workspace" ? (

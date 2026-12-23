@@ -24,6 +24,8 @@ export default function RefundPage() {
           <h1>Refund &amp; Cancellation Policy</h1>
           <span className="site-legal-updated">Last updated: December 2026</span>
 
+          <p>CreatorKit is currently free. New paid subscriptions are paused. If you have a question about a previous charge, please use the contact details below.</p>
+
           <h2>1. Free plan</h2>
           <p>
             The CreatorKit Free plan costs ₹0 and requires no payment method. You
