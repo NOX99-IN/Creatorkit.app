@@ -1,4 +1,5 @@
 "use client";
+import WorkspaceSkeleton from "@/components/WorkspaceSkeleton";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -313,8 +314,7 @@ export default function Studio({
           <Brand />
         </div>
         <div className="loading-center">
-          <div className="loader-ring" />
-          <span>Opening your workspace…</span>
+          <WorkspaceSkeleton />
         </div>
       </div>
     );

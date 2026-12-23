@@ -16,9 +16,7 @@ export default function TermsPage() {
       <main className="site-main">
         <div className="site-legal-wrap">
           <div className="site-legal-notice">
-            <strong>TODO (Owner review required before launch):</strong> This is a
-            plain-language draft written for an India-based SaaS. Confirm governing
-            law, jurisdiction, and operator legal name before launching publicly.
+            <strong>Draft terms.</strong> The operator’s legal review is pending.
           </div>
 
           <h1>Terms &amp; Conditions</h1>

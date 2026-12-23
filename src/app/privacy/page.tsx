@@ -16,9 +16,7 @@ export default function PrivacyPage() {
       <main className="site-main">
         <div className="site-legal-wrap">
           <div className="site-legal-notice">
-            <strong>TODO (Owner review required before launch):</strong> This is a
-            plain-language draft written for an India-based SaaS. Review it with
-            qualified legal counsel before accepting live payments.
+            <strong>Draft policy.</strong> The operator’s legal review is pending.
           </div>
 
           <h1>Privacy Policy</h1>
@@ -79,7 +77,8 @@ export default function PrivacyPage() {
           <h2>3. Cookies &amp; tracking</h2>
           <p>
             We use essential, HTTP-only session cookies solely to keep you signed
-            in and remember sign-out state. We do not use advertising cookies,
+            in and remember sign-out state. The cookie notice also saves your
+            dismissal in your browser’s local storage. We do not use advertising cookies,
             cross-site trackers, or sell your personal data.
           </p>
 

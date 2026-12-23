@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import ServiceWorkerRegister from "@/components/pwa/ServiceWorkerRegister";
+import CookieNotice from "@/components/site/CookieNotice";
 import "./globals.css";
 
 const appUrl = process.env.APP_URL || "http://localhost:3000";
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en">
       <body>
         {children}
+        <CookieNotice />
         <ServiceWorkerRegister />
       </body>
     </html>
