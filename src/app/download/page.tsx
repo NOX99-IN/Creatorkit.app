@@ -129,13 +129,15 @@ export default function DownloadPage() {
                           className="site-btn site-btn-primary"
                           style={{ width: "100%" }}
                         >
-                          Open {rel.name}
+                          {rel.platform === "windows" ? "Download Windows Installer" : `Open ${rel.name}`}
                           <ArrowRight size={15} />
                         </Link>
-                        <InstallAppButton
-                          className="site-btn site-btn-secondary"
-                          label={`Install ${rel.name} (PWA)`}
-                        />
+                        {(rel.platform === "web" || rel.platform === "android") && (
+                          <InstallAppButton
+                            className="site-btn site-btn-secondary"
+                            label={`Install ${rel.name} (PWA)`}
+                          />
+                        )}
                       </div>
                     ) : (
                       <button
