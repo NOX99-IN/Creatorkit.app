@@ -81,9 +81,9 @@ export const PLATFORM_RELEASES: ReleaseEntry[] = [
     fileSize: "115.95 MB (121,578,750 bytes)",
     supportedOs: "Windows 10 / 11 (64-bit)",
     sha256: "438cd66527ab33db76650a2f26860391f93f4019dd321b0bacf0043e9b7190c2",
-    downloadUrl: null,
+    downloadUrl: "https://github.com/NOX99-IN/Creatorkit.app/releases/download/v1.0.0/CreatorKit-Setup.exe",
     notes: [
-      "Built locally at dist/CreatorKit-Setup.exe (unsigned) — ready to host on GitHub Releases or an HTTPS CDN; public download link will be added once hosted.",
+      "The Windows installer is available from the official GitHub release.",
       "Security warning: this build is NOT Authenticode code-signed, so Windows Defender SmartScreen will show “Windows protected your PC” until a signing certificate is configured.",
       "Hardened Electron shell with contextIsolation, sandbox, webSecurity, single-instance lock, persistent isolated session, native menu, offline recovery, and /api/version update checks.",
       "See docs/WINDOWS_DESKTOP.md for the full security report, compatibility status, and Authenticode signing steps.",
