@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CreatorKit</string>
+    <string name="welcome">Your creative workspace</string>
+    <string name="description">Open CreatorKit to plan, write and manage your content. Internet is required.</string>
+    <string name="open_workspace">Open workspace</string>
+    <string name="no_browser">Install a browser to open CreatorKit.</string>
+</resources>
